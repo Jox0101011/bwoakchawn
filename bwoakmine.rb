@@ -12,7 +12,7 @@ class Bwoak
     @timestamp      = Time.now.utc.iso8601(6)
     @data           = data
     @previous_hash  = previous_hash
-    @difficulty     = 2
+    @difficulty     = 5
 
     @nonce, @hash   = compute_hash
   end
@@ -97,19 +97,23 @@ class Chawn
   end
 end
 
-bwoakchawn = Chawn.new
+begin
+  bwoakchawn = Chawn.new
 
-10.times do
-  bwoakchawn.add_block({amount: rand(1..1300000).to_f / 1000000})
+  while true do
+
+    bwoakchawn.add_block({amount: rand(1..1300000).to_f / 1000000})
+
+  end
+
+rescue Interrupt
+  bwoakchawn.chain.each do |bwoak|
+    puts "Timestamp           ::    #{bwoak.timestamp}"
+    puts "Index               ::    #{bwoak.index}"
+    puts "Data                ::    #{bwoak.data}"
+    puts "Hash                ::    #{bwoak.hash}"
+    puts "Previous            ::    #{bwoak.previous_hash}"
+    puts '-' * 90
+  end
+  puts  "bwoakchawn é valida :: #{bwoakchawn.is_valid?}"
 end
-
-bwoakchawn.chain.each do |bwoak|
-  puts "Timestamp           ::    #{bwoak.timestamp}"
-  puts "Index               ::    #{bwoak.index}"
-  puts "Data                ::    #{bwoak.data}"
-  puts "Hash                ::    #{bwoak.hash}"
-  puts "Previous            ::    #{bwoak.previous_hash}"
-  puts '-' * 90
-end
-
-puts  "bwoakchawn é valida :: #{bwoakchawn.is_valid?}"
